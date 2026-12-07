@@ -77,7 +77,7 @@ export const styles = theme => ( {
     flexGrow: 1,
     padding: theme.spacing(3),
     overflow: 'auto',
-    'max-width: 800': {
+    '@media (max-width: 800)': {
       padding: '0px'
     }
   },
