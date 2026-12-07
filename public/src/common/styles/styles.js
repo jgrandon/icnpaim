@@ -76,7 +76,10 @@ export const styles = theme => ( {
   content: {
     flexGrow: 1,
     padding: theme.spacing(3),
-    overflow: 'auto'
+    overflow: 'auto',
+    'max-width: 800': {
+      padding: '0px'
+    }
   },
   chartContainer: {
     marginLeft: -22
