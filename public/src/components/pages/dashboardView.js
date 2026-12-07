@@ -438,7 +438,13 @@ class DashboardView extends React.Component {
         {/* Header de Bienvenida */}
         <Card className={classes.welcomeCard} elevation={4}>
           <CardContent>
-            <Box display="flex" alignItems="center" justifyContent="space-between">
+            <Box
+              display="flex"
+              alignItems="center"
+              justifyContent="space-between"
+              flexDirection={isMobile ? 'column' : 'unset'}
+              gap={isMobile ? '10px' : 'unset'}
+            >
               <Box display="flex" alignItems="center" style={{ gap: 16 }}>
                 <School fontSize="large" />
                 <Box>
