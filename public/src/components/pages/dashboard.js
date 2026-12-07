@@ -96,7 +96,8 @@ class Dashboard extends React.Component {
   render() {
     const { classes } = this.props;
     let drawerList = <List>{fullListItems}</List>;
-
+    const isMobile = window.matchMedia('(max-width: 800)').matches
+    console.log('dashboard => render => isMobile', isMobile)
     return (
       <MuiThemeProvider theme={this.state.theme}>
         <UdlaBanner/>
@@ -154,7 +155,8 @@ class Dashboard extends React.Component {
             {drawerList}
           </Drawer>
           <ErrorBoundary>
-            <main className={classes.content}>
+            <main className={classes.content}
+              padding={isMobile ? '}>
               {/*
               <Route exact path="/" component={LaunchEndpoint}/>
               <Route path="/home" component={LaunchEndpoint}/>
