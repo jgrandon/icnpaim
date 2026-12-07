@@ -156,7 +156,7 @@ class Dashboard extends React.Component {
           </Drawer>
           <ErrorBoundary>
             <main className={classes.content}
-              padding={isMobile ? '}>
+              padding={isMobile ? '0px' : '24px'}>
               {/*
               <Route exact path="/" component={LaunchEndpoint}/>
               <Route path="/home" component={LaunchEndpoint}/>
