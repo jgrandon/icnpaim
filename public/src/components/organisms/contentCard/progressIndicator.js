@@ -11,8 +11,8 @@ export const ProgressIndicator = (props) => {
         color = null
     } = props
     const windowWidth = useResponsive()
-    const isMobile = window.matchMedia('(max-width: 800)').matches
-
+    const isMobile = windowWidth < 800//window.matchMedia('(max-width: 800)').matches
+    console.log('ProgressIndicator => isMobile', isMobile)
     const isFirst = prev == undefined
     const isLast = next == undefined
     const inactiveColor = color ?? _INACTIVE_GRAY
