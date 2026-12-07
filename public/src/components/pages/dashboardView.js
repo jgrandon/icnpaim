@@ -434,6 +434,7 @@ class DashboardView extends React.Component {
 
     return (
       <div className={classes.root}>
+
         {/* Header de Bienvenida */}
         <Card className={classes.welcomeCard} elevation={4}>
           <CardContent>
@@ -442,7 +443,7 @@ class DashboardView extends React.Component {
                 <School fontSize="large" />
                 <Box>
                   <Typography variant="h4" component="h1">
-                    ¡Bienvenido, {user?.name || 'Estudiante'}!
+                    ¡Bienvenid@, {user?.name || 'Estudiante'}!
                   </Typography>
                   <Typography variant="subtitle1" style={{ opacity: 0.9 }}>
                     {selectedCourse ? selectedCourse.name : 'Plataforma de Aprendizaje ICNPAIM'}
