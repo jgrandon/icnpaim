@@ -27,11 +27,19 @@ const useStyles = makeStyles(() => ({
 
 export default function UdlaBanner() {
     const classes = useStyles()
+    const isMobile = window.matchMedia('(max-width: 800)').matches
+
     return (
         <Card className={classes.udlaCard} elevation={4}>
             <CardContent className={classes.content}>
-                <Box display='flex' alignItems='center' justifyContent='space-between'>
-                    <Box>
+                <Box
+                    display='flex'
+                    alignItems='center'
+                    justifyContent='space-between'
+                    flexDirection={isMobile ? 'column-reverse' : 'unset'}
+                    gap={isMobile ? '5px' : 'unset'}
+                >
+                    <Box textAlign={isMobile ? 'center' : 'unset'}>
                         <Typography 
                             className={classes.text}
                             variant='h4' component='h4'
