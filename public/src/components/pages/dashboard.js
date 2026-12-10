@@ -41,6 +41,7 @@ import { styles } from "../../common/styles/styles";
 import TestPage from './testPage'
 import DashboardView from './dashboardView'
 import UdlaBanner from './udlaBanner'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
 
 // Componente wrapper para ocultar el header demo en /dashboard
 const DashboardWrapper = (props) => {
@@ -96,7 +97,7 @@ class Dashboard extends React.Component {
   render() {
     const { classes } = this.props;
     let drawerList = <List>{fullListItems}</List>;
-    const isMobile = window.matchMedia('(max-width: 800)').matches
+    const isMobile = useMediaQuery('(max-width:800px)')
     console.log('dashboard => render => isMobile', isMobile)
     return (
       <MuiThemeProvider theme={this.state.theme}>

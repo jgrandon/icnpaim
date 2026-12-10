@@ -3,7 +3,6 @@ import { v4 as uuidv4 } from 'uuid'
 import { _OK_GREEN, _INACTIVE_GRAY } from './colors'
 //import { useResponsive } from '../../../hooks/useResponsive'
 import useMediaQuery from '@material-ui/core/useMediaQuery'
-import { useTheme } from '@material-ui/core/styles'
 
 export const ProgressIndicator = (props) => {
     const { 
@@ -13,8 +12,7 @@ export const ProgressIndicator = (props) => {
         color = null
     } = props
     //const windowWidth = useResponsive()
-    const theme = useTheme()
-    const isMobile = useMediaQuery(theme.breakpoints.down('xs'))
+    const isMobile = useMediaQuery('(max-width:800px)')
     //const isMobile = windowWidth.current < 800//window.matchMedia('(max-width: 800)').matches
     console.log('ProgressIndicator => isMobile', isMobile)
     const isFirst = prev == undefined

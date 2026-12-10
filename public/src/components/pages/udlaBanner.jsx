@@ -3,7 +3,8 @@ import {
     Typography,
     Card,
     CardContent,
-    Box
+    Box,
+    useMediaQuery
 } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
 
@@ -27,7 +28,7 @@ const useStyles = makeStyles(() => ({
 
 export default function UdlaBanner() {
     const classes = useStyles()
-    const isMobile = window.matchMedia('(max-width: 800)').matches
+    const isMobile = useMediaQuery('(max-width:800px)')
 
     return (
         <Card className={classes.udlaCard} elevation={4}>

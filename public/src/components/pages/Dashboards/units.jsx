@@ -1,20 +1,20 @@
-import React, { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import React from 'react'
 import {
     Typography,
     Box,
     Accordion,
     AccordionDetails,
     AccordionSummary,
-} from '@material-ui/core';
+} from '@material-ui/core'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { 
-  School
+    School
 } from '@material-ui/icons'
 import { makeStyles } from '@material-ui/core/styles'
 import ContentCard from '../../organisms/contentCard/'
 import { v4 as uuidv4 } from 'uuid'
 
-const useStyles = makeStyles((theme) => ({
+const useStyles = makeStyles(() => ({
     accordionSummary: {
         display: 'flex',
         gap: '5px',
@@ -44,7 +44,7 @@ export default function DashboardUnits (props) {
     //const { units } = props
     const classes = useStyles()
     //const [selectedUnitId, setSelectedUnitId] = useState(null)
-    const isMobile = window.matchMedia('(max-width: 800)').matches
+    const isMobile = useMediaQuery('(max-width:800px)')
 
 
     return (

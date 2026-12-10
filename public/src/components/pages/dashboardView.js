@@ -14,6 +14,7 @@ import {
   ChevronRight
 } from '@material-ui/icons';
 import { withStyles } from '@material-ui/core/styles';
+import useMediaQuery from '@material-ui/core/useMediaQuery'
 import ProgressDashboard from './Dashboards/progress'
 import { openSnackbar } from '../page_objects/snackbar';
 import { useResponsive } from '../../hooks/useResponsive'
@@ -403,7 +404,7 @@ class DashboardView extends React.Component {
   }
 
   render() {
-    const isMobile = window.matchMedia('(max-width: 800)').matches
+    const isMobile = useMediaQuery('(max-width:800px)')
     const _this = this
     const { classes, windowWidth } = this.props;
     const { user, courses, selectedCourse, units, loading, error, overallProgress } = this.state;

@@ -1,11 +1,12 @@
 import React from 'react'
 import Typography from '@material-ui/core/Typography'
 import { Link } from 'react-router-dom'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
 import { ProgressIndicator } from './progressIndicator'
 import { CardContent } from './content'
 import { CardHeader } from './header'
 import { _OK_GREEN, _INACTIVE_GRAY } from './colors'
-import { forwardRef } from 'react';
+import { forwardRef } from 'react'
 
 const getCurrentCard = (unit) => {
 	const iCards = unit.studentLearningRoute.length
@@ -29,7 +30,7 @@ const ContentCard = forwardRef(function (props, ref) {
 		onClick = () => {},
 		unit
 	} = props
-	const isMobile = window.matchMedia('(max-width: 800)').matches;//useResponsive()
+	const isMobile = useMediaQuery('(max-width:800px)')
 	const { order, completed } = card
 	const nextCard = unit.studentLearningRoute[order + 1]
 	const prevCard = unit.studentLearningRoute[order - 1]
