@@ -1,15 +1,15 @@
 import React from 'react'
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from 'uuid'
 import {
     PanoramaFishEye as AllTasksIcon,
     CheckCircleOutline as CompletedTasksIcon,
     TrackChanges as PendingTasksIcon
- } from '@material-ui/icons';
-import { LinearProgress } from '@material-ui/core';
+} from '@material-ui/icons'
+import useMediaQuery from '@material-ui/core/useMediaQuery'
+import { LinearProgress } from '@material-ui/core'
 
 const styles = {
     progressDashboard : {
-        display: 'grid',
         maxWidth: 850,
         boxShadow: 'rgba(0, 0, 0, 0.15) 1px 2px 6px 3px',
         borderRadius: '1rem',
@@ -32,6 +32,7 @@ const styles = {
     },
     tasksProgress: {
         display: 'flex',
+        flexWrap: 'wrap',
         justifyContent: 'space-around',
         marginBottom: 32
     },
@@ -64,7 +65,9 @@ const styles = {
         border: '1px solid rgb(36 97 233 / .5)',
         backgroundColor: 'rgb(36 97 233 / .2)',
         borderRadius: '0.75rem',
-        padding: 24
+        padding: 24,
+        flexWrap: 'wrap',
+        gap: '40px'
     },
     button: {
         width: 145,
@@ -96,7 +99,9 @@ export default function ProgressDashboard(props) {
     const { 
         units,
         onNextTask = (task) => {}
-     } = props
+    } = props
+    
+    const isMobile = useMediaQuery('(max-width:800px)')
     const isLoading = units.length==0
     const allTasks = isLoading ? [] : units.map(u => u.studentLearningRoute)?.reduce((acc = [], current) => ([...acc, ...current])) 
     const completedTasks = isLoading ? [] : allTasks.filter(c => c.completed)
@@ -114,12 +119,12 @@ export default function ProgressDashboard(props) {
             <div key={uuidv4()} style={styles.tasksProgressDetail}>
                 <div style={{
                     ...styles.icon,
-                    backgroundColor: "rgb(22 163 74 / .2)"
+                    backgroundColor: 'rgb(22 163 74 / .2)'
                 }}>
                     <CompletedTasksIcon style={{
                         height: 40,
                         width: 40,
-                        fill: "rgb(22 163 74)"
+                        fill: 'rgb(22 163 74)'
                     }}/>
                 </div>
                 <div style={{
@@ -133,12 +138,12 @@ export default function ProgressDashboard(props) {
             <div key={uuidv4()} style={styles.tasksProgressDetail}>
                 <div style={{
                     ...styles.icon,
-                    backgroundColor: "rgb(37 99 235 / .2)"
+                    backgroundColor: 'rgb(37 99 235 / .2)'
                 }}>
                     <PendingTasksIcon style={{
                         height: 40,
                         width: 40,
-                        fill: "rgb(37 99 235)"
+                        fill: 'rgb(37 99 235)'
                     }}/>
                 </div>
                 <div style={{
@@ -152,7 +157,7 @@ export default function ProgressDashboard(props) {
             <div key={uuidv4()} style={styles.tasksProgressDetail}>
                 <div style={{
                     ...styles.icon,
-                    backgroundColor: "rgb(50 50 50 / .1)"
+                    backgroundColor: 'rgb(50 50 50 / .1)'
                 }}>
                     <AllTasksIcon style={{
                         height: 40,
@@ -177,13 +182,19 @@ export default function ProgressDashboard(props) {
                 { allTasks.length == 0 ? '0' : Math.ceil(completedTasks.length * 100 / allTasks.length) } %
             </div>
             <div style={styles.generalProgressBar}>
-                <LinearProgress variant="determinate" value={completedTasks.length * 100 / allTasks.length} />
+                <LinearProgress variant='determinate' value={completedTasks.length * 100 / allTasks.length} />
             </div>
         </div>
-        <div style={styles.nextTask}>
+        <div style={{
+            ...styles.nextTask,
+            justifyContent: isMobile ? 'center' : 'space-between'
+        }} >
             <div style={{
-                display: 'grid', 
-                gridTemplateColumns: '1fr 5fr'
+                display: isMobile ? 'flex' : 'grid', 
+                gridTemplateColumns: isMobile ? 'unset' : '1fr 5fr',
+                flexDirection: isMobile ? 'column' : 'unset',
+                gap: '10px',
+                justifyContent: isMobile ? 'center' : 'unset'
             }}>
                 <div style={{
                     width: 48,
@@ -195,7 +206,7 @@ export default function ProgressDashboard(props) {
                     justifyContent: 'center',
                 }}>
                     <PendingTasksIcon style={{
-                        fill: "white",
+                        fill: 'white',
                         width: 24,
                         height: 24
                     }}/>
