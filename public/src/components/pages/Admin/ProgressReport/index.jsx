@@ -1,26 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Paper,
-  MenuItem,
-  Select,
-  InputLabel
-} from '@material-ui/core';
+import React, { useState, useEffect } from 'react'
 import API from '../../../../services/units'
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from 'uuid'
 import StudentProgressTable from './table'
 import Loading from '../../../molecules/loading'
 import * as styles from './ProgressReport.module.css'
 
 export default function ProgressReport() {
-    const [report, setReport] = useState({
+    const [ report, setReport ] = useState({
         units:[],
         students: [],
         groups: []
     })
-    const [selectedGroup, setSelectedGroup] = useState('all')
-    const [filteredStudents, setFilteredStudents] = useState([])
+    const [ selectedGroup, setSelectedGroup ] = useState('all')
+    const [ filteredStudents, setFilteredStudents ] = useState([])
 
-    const [loading, setLoading] = useState(true)
+    const [ loading, setLoading ] = useState(true)
 
     useEffect(() => {
         loadData()
@@ -58,17 +52,6 @@ export default function ProgressReport() {
 
     }
 
-    const getStudentsWithoutGroup = () => {
-        const studentsWithGroup = report.groups.map(g => g.students)
-            .reduce((accumulator = [], current) => 
-                [ ...accumulator, ...current]
-            ) // merge all into a single array
-        const studentsWithoutGroup = report.students.filter(
-            s => !studentsWithGroup.includes(s.student.bbId)
-        ) ?? []
-        return studentsWithoutGroup
-    }
-
     return (
         <Paper
             elevation={3}
@@ -76,8 +59,7 @@ export default function ProgressReport() {
                 minWidth: '650px',
             }}
         >
-            {
-                loading
+            { loading
                 ? <Loading text='Cargando Reporte...'/> 
                 : <div className={styles.wrapper}>
                     <div>
@@ -102,11 +84,11 @@ export default function ProgressReport() {
                         </Select>
                     </div>
                     <StudentProgressTable
-                    units={report.units}
-                    students={filteredStudents}
+                        units={report.units}
+                        students={filteredStudents}
                     />
                 </div>
             }
         </Paper>
-    );
+    )
 }
