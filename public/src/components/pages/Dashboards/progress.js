@@ -194,7 +194,8 @@ export default function ProgressDashboard(props) {
                 gridTemplateColumns: isMobile ? 'unset' : '1fr 5fr',
                 flexDirection: isMobile ? 'column' : 'unset',
                 gap: '10px',
-                justifyContent: isMobile ? 'center' : 'unset'
+                justifyContent: 'center',
+                alignItems: 'center'
             }}>
                 <div style={{
                     width: 48,
