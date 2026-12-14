@@ -141,6 +141,7 @@ const withResponsive = (WrappedComponent) => {
     return function (props) {
         const [width, setWidth] = useState(0)
         const windowWidth = useResponsive()
+        const isMobile = useMediaQuery('(max-width:800px)')
 
         useEffect(()=> {
         setWidth(windowWidth.current)
@@ -156,6 +157,7 @@ const withResponsive = (WrappedComponent) => {
         return <WrappedComponent
         {...props}
         windowWidth={width}
+        isMobile={isMobile}
         />
     }
 }
@@ -404,9 +406,8 @@ class DashboardView extends React.Component {
   }
 
   render() {
-    const isMobile = useMediaQuery('(max-width:800px)')
     const _this = this
-    const { classes, windowWidth } = this.props;
+    const { classes, windowWidth, isMobile } = this.props;
     const { user, courses, selectedCourse, units, loading, error, overallProgress } = this.state;
     console.log('DashboardView => windowWidth', windowWidth)
 
