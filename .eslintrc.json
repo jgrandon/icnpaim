@@ -21,8 +21,9 @@
     "rules": {
         "indent": [
             "error",
-            4
+            "tab"
         ],
+        "no-tabs": "off",
         "quotes": [
             "error",
             "single",

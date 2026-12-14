@@ -7,7 +7,7 @@ export function useResponsive () {
         const handleResize = () => {
             console.log('handle resize', window.innerWidth)
             windowWidth.current = window.innerWidth;
-        };
+    };
 
         window.addEventListener('resize', handleResize);
 

@@ -59,6 +59,7 @@ const ContentCard = forwardRef(function (props, ref) {
 			data-default-shadow-color="rgba(0, 0, 0, 0.15)"
 			style={{
 				display: 'grid',
+				gap: '5px',
 				gridTemplateColumns: '6fr 1fr 6fr',
 				gridTemplateRows: '1fr',
 				alignItems: 'center',
