@@ -51,7 +51,7 @@ export default function DashboardUnits (props) {
 
     return (
         <div style={{
-            width: isMobile ? 'fit-content' : 'unset',
+            width: 'unset',
             maxWidth: isMobile ? 'unset' :'800px',
             display: 'flex',
             flexDirection: 'column',

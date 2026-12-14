@@ -475,7 +475,7 @@ class DashboardView extends React.Component {
         <ProgressDashboard units={units} onNextTask={(nextTask) => this.focusOnNextTask(nextTask)}/>
 
         <div style={{
-          width: 'unset',
+          width: isMobile ? 'fit-content' : 'unset',
           maxWidth: isMobile ? 'unset' :'800px',
           margin: '70px auto',
           display: 'flex',
